@@ -1,0 +1,76 @@
+:root, .dark {
+  --vp-c-bg: theme(colors.paper);
+  --vp-c-bg-alt: theme(colors.paper);
+  --vp-c-bg-soft: theme(colors.paper);
+  --vp-c-text-1: theme(colors.ink);
+  --vp-c-text-2: theme(colors.ink);
+  --vp-c-divider: theme(colors.ink);
+  --vp-c-brand-1: theme(colors.signal);
+  --vp-button-brand-bg: theme(colors.signal);
+  --vp-button-brand-text: theme(colors.ink);
+  --vp-font-family-base: theme(typography.families.mono);
+}
+
+.VPNavBar, .VPNavBar .divider-line {
+  @color bg paper;
+  border-bottom: 3px solid theme(colors.ink);
+}
+
+.VPHero {
+  @space padding-top lg;
+
+  .name, .text {
+    @font display;
+    @fontsize hero;
+    line-height: 0.9;
+    max-width: none;
+    text-transform: uppercase;
+    letter-spacing: -0.06em;
+  }
+
+  .name {
+    background: none;
+    -webkit-text-fill-color: theme(colors.signal);
+  }
+
+  .tagline {
+    @fontsize lede;
+    @space margin-top sm;
+    border-left: 6px solid theme(colors.signal);
+    padding-left: 16px;
+  }
+}
+
+.VPFeature, .VPButton, .vp-doc div[class*='language-'] {
+  border-radius: 0;
+  @space border-width rule;
+  border-style: solid;
+  border-color: theme(colors.ink);
+  box-shadow: 8px 8px 0 theme(colors.ink);
+}
+
+.VPFeature {
+  @color bg paper;
+  transition: transform 120ms steps(2), box-shadow 120ms steps(2);
+
+  &:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 12px 12px 0 theme(colors.signal);
+  }
+
+  .title {
+    @fontsize title;
+    text-transform: uppercase;
+  }
+}
+
+.VPButton.brand {
+  @color fg ink;
+  @color border ink;
+}
+
+.vp-doc h1, .vp-doc h2 {
+  @font display;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+}

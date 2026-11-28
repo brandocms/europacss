@@ -1,0 +1,38 @@
+// Midnight: glass cards on a deep sky. Try changing colors.sky.
+{
+  theme: {
+    breakpoints: { mobile: '0', tablet: '640px', laptop: '960px', desktop: '1280px' },
+    breakpointCollections: { $sm: 'mobile/tablet', $lg: 'laptop/desktop' },
+
+    colors: {
+      sky: '#070b1f',
+      night: '#121a3a',
+      star: '#e9ecff',
+      haze: '#9aa4d6',
+      aurora: { green: '#3ef2b5', blue: '#4f7dff', pink: '#ff5fd2' },
+    },
+
+    spacing: {
+      sm: { mobile: '18px', tablet: '18px', laptop: '28px', desktop: '28px' },
+      md: { mobile: '28px', tablet: '28px', laptop: '44px', desktop: '44px' },
+      lg: { mobile: '48px', tablet: '72px', laptop: '110px', desktop: '110px' },
+    },
+
+    typography: {
+      families: {
+        display: ['Avenir Next', 'Futura', 'system-ui', 'sans-serif'],
+      },
+      sizes: {
+        hero: { mobile: '44px', tablet: '62px', laptop: '78px', desktop: '92px' },
+        lede: { mobile: '17px', tablet: '17px', laptop: '21px', desktop: '21px' },
+        title: { '*': '18px' },
+      },
+    },
+
+    glass: {
+      fill: 'rgba(255, 255, 255, 0.06)',
+      edge: 'rgba(255, 255, 255, 0.14)',
+      blur: '18px',
+    },
+  },
+}

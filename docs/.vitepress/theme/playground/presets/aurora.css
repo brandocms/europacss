@@ -1,0 +1,66 @@
+/* Europa CSS, compiled by the Rust compiler running in this tab.
+   Change a token in europa.json5 or edit a rule below. */
+
+:root, .dark {
+  --vp-c-brand-1: theme(colors.brand.primary);
+  --vp-c-brand-2: theme(colors.brand.secondary);
+  --vp-c-brand-3: theme(colors.brand.primary);
+  --vp-button-brand-bg: theme(colors.brand.primary);
+  --vp-button-brand-hover-bg: theme(colors.brand.secondary);
+  --vp-home-hero-name-background: linear-gradient(120deg,
+    theme(colors.brand.primary), theme(colors.brand.secondary) 55%, theme(colors.brand.tertiary));
+}
+
+.VPHero {
+  @space padding-top lg;
+
+  .name, .text {
+    @font display;
+    @fontsize hero;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    max-width: none;
+  }
+
+  .tagline {
+    @fontsize lede;
+    @space margin-top sm;
+    max-width: 34ch;
+  }
+}
+
+.VPFeature {
+  @space padding sm;
+  border-radius: theme(radius.card);
+  background: linear-gradient(160deg,
+    color-mix(in srgb, theme(colors.glow) 14%, transparent), transparent 70%);
+  transition: transform 500ms ease('quart.out'), box-shadow 500ms ease('quart.out');
+
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px -24px theme(colors.glow);
+    }
+  }
+
+  .title {
+    @fontsize title;
+    @color fg brand.primary;
+  }
+}
+
+.VPButton {
+  border-radius: theme(radius.button);
+}
+
+/* Stack the hero buttons below the laptop breakpoint */
+@responsive $sm {
+  .VPHero .actions { flex-direction: column; }
+  .VPHero .VPButton { display: block; text-align: center; }
+}
+
+.vp-doc h1 {
+  @font display;
+  @fontsize hero(0.5);
+  letter-spacing: -0.03em;
+}

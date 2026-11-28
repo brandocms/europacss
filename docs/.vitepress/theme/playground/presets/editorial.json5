@@ -1,0 +1,34 @@
+// Editorial: a print-inspired type scale on warm paper.
+{
+  theme: {
+    breakpoints: { mobile: '0', tablet: '640px', laptop: '960px', desktop: '1280px' },
+    breakpointCollections: { $sm: 'mobile/tablet', $lg: 'laptop/desktop' },
+
+    colors: {
+      paper: '#f7f1e3',
+      ink: '#231f1a',
+      muted: '#6f6457',
+      accent: '#a4161a',
+      rule: '#d8ccb4',
+    },
+
+    spacing: {
+      sm: { mobile: '14px', tablet: '14px', laptop: '22px', desktop: '22px' },
+      md: { mobile: '24px', tablet: '24px', laptop: '40px', desktop: '40px' },
+      lg: { mobile: '40px', tablet: '64px', laptop: '100px', desktop: '100px' },
+    },
+
+    typography: {
+      families: {
+        serif: ['Iowan Old Style', 'Palatino', 'Georgia', 'serif'],
+        caps: ['Optima', 'Candara', 'Avenir', 'sans-serif'],
+      },
+      sizes: {
+        hero: { mobile: '50px', tablet: '72px', laptop: '96px', desktop: '116px' },
+        lede: { mobile: '19px', tablet: '19px', laptop: '24px', desktop: '24px' },
+        title: { mobile: '22px', tablet: '22px', laptop: '26px', desktop: '26px' },
+        kicker: { '*': '12px' },
+      },
+    },
+  },
+}

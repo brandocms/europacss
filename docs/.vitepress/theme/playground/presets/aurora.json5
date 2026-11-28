@@ -1,0 +1,37 @@
+// Design tokens for these docs. Edit any value: the site restyles as you type.
+{
+  theme: {
+    // Named ranges, matching VitePress's own layout breakpoints
+    breakpoints: { mobile: '0', tablet: '640px', laptop: '960px', desktop: '1280px' },
+    breakpointCollections: { $sm: 'mobile/tablet', $lg: 'laptop/desktop' },
+
+    colors: {
+      ink: '#1d1638',
+      paper: '#fcfbff',
+      brand: { primary: '#7c3aed', secondary: '#db2777', tertiary: '#f59e0b' },
+      glow: '{colors.brand.primary}',
+    },
+
+    spacing: {
+      xs: { mobile: '8px', tablet: '8px', laptop: '12px', desktop: '12px' },
+      sm: { mobile: '16px', tablet: '16px', laptop: '24px', desktop: '24px' },
+      md: { mobile: '24px', tablet: '32px', laptop: '40px', desktop: '40px' },
+      lg: { mobile: '40px', tablet: '64px', laptop: '96px', desktop: '96px' },
+    },
+
+    typography: {
+      families: {
+        display: ['ui-rounded', 'SF Pro Rounded', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+      },
+      sizes: {
+        hero: { mobile: '46px', tablet: '68px', laptop: '86px', desktop: '104px' },
+        lede: { mobile: '18px', tablet: '18px', laptop: '22px', desktop: '22px' },
+        title: { '*': '19px' },
+      },
+    },
+
+    // Custom keys work too: read them with theme()
+    radius: { card: '24px', button: '999px' },
+  },
+}

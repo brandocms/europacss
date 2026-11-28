@@ -1,0 +1,79 @@
+:root, .dark {
+  --vp-c-bg: theme(colors.paper);
+  --vp-c-bg-alt: theme(colors.paper);
+  --vp-c-bg-soft: color-mix(in srgb, theme(colors.rule) 40%, theme(colors.paper));
+  --vp-c-text-1: theme(colors.ink);
+  --vp-c-text-2: theme(colors.muted);
+  --vp-c-divider: theme(colors.rule);
+  --vp-c-brand-1: theme(colors.accent);
+  --vp-button-brand-bg: theme(colors.ink);
+  --vp-button-brand-hover-bg: theme(colors.accent);
+  --vp-font-family-base: theme(typography.families.serif);
+}
+
+.VPHero {
+  @space padding-top lg;
+  text-align: center;
+
+  .main { margin-inline: auto; }
+
+  .name, .text {
+    @font serif;
+    @fontsize hero;
+    line-height: 0.95;
+    max-width: none;
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  .name {
+    background: none;
+    -webkit-text-fill-color: theme(colors.accent);
+  }
+
+  .tagline {
+    @fontsize lede;
+    @space margin-top md;
+    margin-inline: auto;
+    max-width: 30ch;
+    font-style: italic;
+  }
+
+  .actions { justify-content: center; }
+}
+
+.VPFeatures .items { counter-reset: feature; }
+
+.VPFeature {
+  @space padding-top sm;
+  background: none;
+  border: 0;
+  border-top: 2px solid theme(colors.ink);
+  border-radius: 0;
+  counter-increment: feature;
+
+  .box::before {
+    @font caps;
+    @fontsize kicker;
+    content: "No. " counter(feature);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    @color fg accent;
+  }
+
+  .title {
+    @fontsize title;
+    font-weight: 400;
+  }
+}
+
+.VPButton { border-radius: 2px; }
+
+.vp-doc {
+  h1, h2 {
+    @font serif;
+    font-weight: 400;
+  }
+
+  p { @fontsize lede(0.8); }
+}

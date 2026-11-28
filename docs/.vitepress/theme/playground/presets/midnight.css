@@ -1,0 +1,73 @@
+:root, .dark {
+  --vp-c-bg: theme(colors.sky);
+  --vp-c-bg-alt: theme(colors.night);
+  --vp-c-bg-soft: theme(colors.night);
+  --vp-c-bg-elv: theme(colors.night);
+  --vp-c-text-1: theme(colors.star);
+  --vp-c-text-2: theme(colors.haze);
+  --vp-nav-bg-color: color-mix(in srgb, theme(colors.sky) 72%, transparent);
+  --vp-c-divider: theme(glass.edge);
+  --vp-c-brand-1: theme(colors.aurora.green);
+  --vp-c-brand-2: theme(colors.aurora.blue);
+  --vp-button-brand-bg: theme(colors.aurora.blue);
+  --vp-button-alt-bg: theme(glass.fill);
+  --vp-button-alt-text: theme(colors.star);
+  --vp-home-hero-name-background: linear-gradient(100deg,
+    theme(colors.aurora.green), theme(colors.aurora.blue), theme(colors.aurora.pink));
+}
+
+.VPContent {
+  background:
+    radial-gradient(60% 50% at 80% 0%, color-mix(in srgb, theme(colors.aurora.pink) 22%, transparent), transparent),
+    radial-gradient(50% 40% at 10% 20%, color-mix(in srgb, theme(colors.aurora.blue) 28%, transparent), transparent),
+    theme(colors.sky);
+}
+
+.VPNavBar:not(.home.top) {
+  backdrop-filter: blur(theme(glass.blur));
+}
+
+.VPHero {
+  @space padding-top lg;
+
+  .name, .text {
+    @font display;
+    @fontsize hero;
+    line-height: 1.02;
+    max-width: none;
+    letter-spacing: -0.03em;
+  }
+
+  .text { @color fg star; }
+
+  .tagline {
+    @fontsize lede;
+    @color fg haze;
+  }
+}
+
+.VPFeature {
+  @space padding sm;
+  background: theme(glass.fill);
+  border: 1px solid theme(glass.edge);
+  border-radius: 20px;
+  backdrop-filter: blur(theme(glass.blur));
+
+  .title {
+    @fontsize title;
+    @color fg aurora.green;
+  }
+
+  .details { @color fg haze; }
+
+  @responsive $lg {
+    transition: transform 600ms ease('expo.out');
+
+    &:hover { transform: scale(1.03); }
+  }
+}
+
+.vp-doc h1 {
+  @font display;
+  @fontsize hero(0.55);
+}

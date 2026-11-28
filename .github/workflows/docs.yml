@@ -5,6 +5,15 @@ on:
     branches: [master]
     paths:
       - 'docs/**'
+      # The playground ships the WebAssembly compiler.
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - '.cargo/**'
+      - 'crates/**'
+      - 'packages/wasm/**'
+      - 'scripts/build-wasm.py'
+      - 'scripts/rust_notices.py'
+      - '.github/workflows/docs.yml'
 
   workflow_dispatch:
 
@@ -22,6 +31,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Install Rust and the WebAssembly target
+        run: |
+          rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown
+          rustup default stable
+
+      - name: Build the playground compiler
+        run: python3 scripts/build-wasm.py
 
       - uses: actions/setup-node@v4
         with:

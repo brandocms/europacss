@@ -1,0 +1,32 @@
+// Brutalist: one ink, one paper, one signal colour. No radius, no mercy.
+{
+  theme: {
+    breakpoints: { mobile: '0', tablet: '640px', laptop: '960px', desktop: '1280px' },
+    breakpointCollections: { $sm: 'mobile/tablet', $lg: 'laptop/desktop' },
+
+    colors: {
+      ink: '#0b0b0b',
+      paper: '#f2efe6',
+      signal: '#ff4f00',
+    },
+
+    spacing: {
+      rule: { mobile: '3px', tablet: '3px', laptop: '4px', desktop: '4px' },
+      shadow: { mobile: '6px', tablet: '6px', laptop: '10px', desktop: '10px' },
+      sm: { mobile: '16px', tablet: '16px', laptop: '28px', desktop: '28px' },
+      lg: { mobile: '32px', tablet: '32px', laptop: '72px', desktop: '72px' },
+    },
+
+    typography: {
+      families: {
+        mono: ['JetBrains Mono', 'ui-monospace', 'Menlo', 'monospace'],
+        display: ['Helvetica Neue', 'Arial Black', 'Arial', 'sans-serif'],
+      },
+      sizes: {
+        hero: { mobile: '52px', tablet: '84px', laptop: '120px', desktop: '148px' },
+        lede: { mobile: '16px', tablet: '16px', laptop: '19px', desktop: '19px' },
+        title: { '*': '16px' },
+      },
+    },
+  },
+}
