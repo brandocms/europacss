@@ -5,10 +5,10 @@ The Rust compiler also builds for `wasm32-unknown-unknown`, for in-browser editi
 The module is the same compiler as the native executable, and its output is byte for byte the same. It has no imports: no wasm-bindgen glue, WASI, clock or network access. A compile usually takes well under a millisecond after the first one.
 
 ```sh
-npm install @brandocms/europacss-wasm@beta
+npm install --save-exact @brandocms/europacss-wasm@0.1.0-beta.3
 ```
 
-`@brandocms/europacss-wasm` ships with each native release, at the same version as `@brandocms/europacss-cli`, under the `beta` tag. The first release that includes it is `0.1.0-beta.3`. Pin the same version as the site's CLI, so that the browser and the site build compile alike.
+`@brandocms/europacss-wasm` ships with each native release, at the same version as `@brandocms/europacss-cli`. The first release that includes it is `0.1.0-beta.3`. Pin the same version as the site's CLI, so that the browser and the site build compile alike.
 
 ## Compile in the browser
 

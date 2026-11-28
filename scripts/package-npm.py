@@ -44,6 +44,10 @@ def main():
     version = cli["version"]
     if vite["version"] != version or cargo["package"]["version"] != version or vite["dependencies"][cli["name"]] != version:
         raise ValueError("Cargo, CLI, adapter and adapter's compiler dependency must have the same exact version")
+    # Every package publishes under the CLI's dist-tag.
+    npm_tag = cli["publishConfig"]["tag"]
+    if vite["publishConfig"]["tag"] != npm_tag:
+        raise ValueError("The CLI and adapter must publish under the same dist-tag")
     platforms = read_json(ROOT / "packages/cli/platforms.json")
     output = args.out_dir.resolve()
     output.mkdir(parents=True, exist_ok=True)
@@ -71,7 +75,7 @@ def main():
                 raise ValueError("Missing dependency notices in the WebAssembly build")
             # The source manifest stays private so the workspace is never published directly.
             del wasm["private"]
-            wasm["publishConfig"] = {"access": "public", "tag": "beta"}
+            wasm["publishConfig"] = {"access": "public", "tag": npm_tag}
             stage = temporary / "wasm"
             shutil.copytree(ROOT / "packages/wasm", stage, ignore=shutil.ignore_patterns("node_modules", "test", "*.tgz"))
             (stage / "package.json").write_text(json.dumps(wasm, indent=2) + "\n", encoding="utf-8")
@@ -112,7 +116,7 @@ def main():
                 "description": f'EuropaCSS executable for {platform["suffix"]}', "license": "MIT",
                 "repository": cli["repository"], "os": [platform["os"]], "cpu": [platform["cpu"]],
                 "exports": {"./package.json": "./package.json"},
-                "publishConfig": {"access": "public", "tag": "beta"},
+                "publishConfig": {"access": "public", "tag": npm_tag},
                 **({"libc": [platform["libc"]]} if "libc" in platform else {}),
             }
             (stage / "package.json").write_text(json.dumps(package, indent=2) + "\n", encoding="utf-8")

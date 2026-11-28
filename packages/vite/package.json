@@ -29,7 +29,7 @@
   "dependencies": {
     "@brandocms/europacss-cli": "0.1.0-beta.3"
   },
-  "publishConfig": { "access": "public", "tag": "beta" },
+  "publishConfig": { "access": "public", "tag": "latest" },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/brandocms/europacss.git",
