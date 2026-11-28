@@ -35,7 +35,7 @@
   },
   "publishConfig": {
     "access": "public",
-    "tag": "beta"
+    "tag": "latest"
   },
   "scripts": {
     "test": "node --test test/*.test.cjs"

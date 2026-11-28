@@ -10,6 +10,8 @@ const { values } = parseArgs({ options: { packages: { type: 'string', default: '
 const packages = await readPackages(values.packages);
 const cli = JSON.parse(await readFile(new URL('../packages/cli/package.json', import.meta.url)));
 const platforms = JSON.parse(await readFile(new URL('../packages/cli/platforms.json', import.meta.url)));
+// Every package publishes under the CLI's dist-tag, so each release moves it.
+const TAG = cli.publishConfig.tag;
 const order = [...platforms.map(p => `@brandocms/europacss-${p.suffix}`), '@brandocms/europacss-wasm', cli.name, '@brandocms/vite-plugin-europacss'];
 assert.deepEqual([...packages.keys()].sort(), [...order].sort(), 'All seven platform packages, the WebAssembly compiler, CLI and adapter are required');
 assert.equal(process.env.GITHUB_REF_TYPE === 'tag' ? process.env.GITHUB_REF_NAME : `native-v${cli.version}`, `native-v${cli.version}`, 'Tag and package version differ');
@@ -17,7 +19,7 @@ for (const name of order) {
   const pkg = packages.get(name);
   assert.equal(pkg.manifest.version, cli.version, `Version mismatch: ${name}`);
   assert.equal(pkg.manifest.private, undefined, `Private package: ${name}`);
-  assert.equal(pkg.manifest.publishConfig?.tag, 'beta');
+  assert.equal(pkg.manifest.publishConfig?.tag, TAG, `${name}: publishConfig.tag is not ${TAG}`);
   assert.equal(pkg.manifest.publishConfig?.access, 'public');
   for (const hook of ['preinstall', 'install', 'postinstall', 'prepare', 'prepublishOnly', 'prepack']) assert.equal(pkg.manifest.scripts?.[hook], undefined, `${name}: unexpected ${hook} script`);
   const expectedHash = (await readFile(`${pkg.file}.sha256`, 'utf8')).split(/\s/)[0];
@@ -47,9 +49,9 @@ if (values.publish) {
   // Publish the already-tested tarballs, never the source workspace.
   for (const name of order) {
     if (published.has(name)) { console.log(`Already published with matching integrity: ${name}@${cli.version}`); continue; }
-    console.log(`Publishing ${name}@${cli.version} under beta`);
+    console.log(`Publishing ${name}@${cli.version} under ${TAG}`);
     await new Promise((resolve, reject) => {
-      const child = spawn('npm', ['publish', packages.get(name).file, '--ignore-scripts', ...(values.provenance ? ['--provenance'] : []), '--access', 'public', '--tag', 'beta'], { stdio: 'inherit' });
+      const child = spawn('npm', ['publish', packages.get(name).file, '--ignore-scripts', ...(values.provenance ? ['--provenance'] : []), '--access', 'public', '--tag', TAG], { stdio: 'inherit' });
       child.on('error', reject);
       child.on('exit', code => code === 0 ? resolve() : reject(new Error(`Publish failed for ${name}: ${code}`)));
     });

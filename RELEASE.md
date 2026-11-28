@@ -146,8 +146,14 @@ node scripts/publish-npm.mjs --packages dist/npm --publish
 ```
 
 CI adds `--provenance` and uses npm OIDC trusted publishing. All packages publish
-with public access under `beta`; the JavaScript package's `latest` tag is
-unchanged. Platform packages publish first, then the WebAssembly package, CLI and adapter. The script
+with public access under the dist-tag in `packages/cli/package.json`'s
+`publishConfig`, currently `latest`, so each release moves it; the packer and
+publisher reject a package with a different tag. Trusted publishing cannot run
+`npm dist-tag`, so the tag must be right at publish time. Releases up to
+`0.1.0-beta.3` published under `beta`, which now stays at `0.1.0-beta.3`. Once a
+stable release exists, publish later prereleases under their own tag, such as
+`next`, so `latest` stays stable. The legacy JavaScript
+package's `latest` tag is unchanged. Platform packages publish first, then the WebAssembly package, CLI and adapter. The script
 checks the complete set, exact versions, manifests and checksums before writes.
 It skips an already-published version only when its registry integrity matches
 the tested tarball, so a partial publication can be resumed. A changed tarball
