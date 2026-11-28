@@ -160,6 +160,20 @@ node scripts/test-npm.mjs --registry https://registry.npmjs.org --version 0.1.0-
 node scripts/test-npm.mjs --registry https://registry.npmjs.org --version 0.1.0-beta.3 --manager pnpm
 ```
 
+Then move `latest` to the new version on every package. CI publishes under
+`beta` only, and trusted publishing cannot change dist-tags, so a maintainer
+runs this from an authenticated npm session (with 2FA):
+
+```sh
+VERSION=0.1.0-beta.3
+for name in europacss-cli vite-plugin-europacss europacss-wasm $(node -p "require('./packages/cli/platforms.json').map(p => 'europacss-' + p.suffix).join(' ')"); do
+  npm dist-tag add "@brandocms/$name@$VERSION" latest
+done
+```
+
+Without this, a plain `npm install @brandocms/europacss-cli` keeps resolving an
+older release.
+
 ### Brando handoff
 
 Pin both public packages to the same exact beta version in generated apps and
