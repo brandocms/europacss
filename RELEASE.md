@@ -4,6 +4,16 @@ This repository builds the native compiler. The legacy JavaScript/PostCSS packag
 
 ## Native npm beta
 
+### 0.1.0-beta.3
+
+- **New package.** `@brandocms/europacss-wasm` is the same compiler as an import-free WebAssembly module, for live editing in a browser or a server runtime such as Wasmtime. Its output matches the executable's. See [WebAssembly](docs/guide/webassembly.md).
+- **Embedded styles.** `--scope <selector>` compiles a stylesheet as the body of a selector and rejects rules, sibling combinators and page-wide at-rules that reach outside it. `--external-urls allow|deny|<hosts>` limits the hosts `url()`, `image-set()` and `@import` may name. The WebAssembly `compile()` takes the same options as `scope` and `externalUrls`. [#141](https://github.com/brandocms/europacss/issues/141)
+- `europa migrate --from` accepts native versions. From `0.1.0-beta.0` it reports the beta.1 `@grid` column-count and fractional-column changes; the PostCSS-specific checks are skipped. [#133](https://github.com/brandocms/europacss/issues/133)
+- `migrate --check` reports `@color` followed by a plain declaration of the same property, whose order the legacy plugin reversed. [#125](https://github.com/brandocms/europacss/issues/125)
+- The Vite plugin restarts the dev server once when an update removed the executable it started with, instead of failing every CSS request with `spawn ENOENT`. [#134](https://github.com/brandocms/europacss/issues/134)
+- `@space` inside `@responsive` no longer nests a second media query when one value covers the scope. Rendering is unchanged. [#123](https://github.com/brandocms/europacss/issues/123)
+- JSON5 config errors say to quote numeric keys such as `'50'`, and a size missing a breakpoint names the collection-key and `'*'` shorthands. [#126](https://github.com/brandocms/europacss/issues/126)
+
 ### 0.1.0-beta.2
 
 Use `scale-from(number, breakpoint)` in a sizing directive or theme token to keep a value fixed below a named breakpoint. For example, `scale-from(149, desktop_lg)` resolves to `149px` below `desktop_lg` and to `149dpx` from that breakpoint onward. Plain `dpx` uses the configured reference viewport, zoom compensation while scaling, and the optional upper cap. [#137](https://github.com/brandocms/europacss/issues/137)
@@ -67,7 +77,7 @@ for incomplete upstream crate archives live under `scripts/licenses/`.
 Use the archive path printed by that command:
 
 ```sh
-python3 scripts/package-npm.py --shared --archive dist/native/europa-0.1.0-beta.2-aarch64-apple-darwin.tar.gz
+python3 scripts/package-npm.py --shared --archive dist/native/europa-0.1.0-beta.3-aarch64-apple-darwin.tar.gz
 node scripts/test-npm.mjs --manager npm
 node scripts/test-npm.mjs --manager pnpm
 ```
@@ -117,7 +127,7 @@ gh workflow run native-release.yml --ref <branch>
    ```
 
    Repeat for the adapter, the WebAssembly package and all seven platform
-   packages. `@brandocms/europacss-wasm` is new after `0.1.0-beta.2`: publish
+   packages. `@brandocms/europacss-wasm` is new in `0.1.0-beta.3`: publish
    its tested tarball once by hand as in step 3, then configure its trusted publisher. This requires an
    authenticated package maintainer with account 2FA. A new configuration must
    complete its first successful publish within two days or it expires, so
@@ -146,8 +156,8 @@ requires a new version. Do not rebuild artifacts between validation and publish.
 After publication, validate actual registry installs on Node 22 and Node 24:
 
 ```sh
-node scripts/test-npm.mjs --registry https://registry.npmjs.org --version 0.1.0-beta.2 --manager npm
-node scripts/test-npm.mjs --registry https://registry.npmjs.org --version 0.1.0-beta.2 --manager pnpm
+node scripts/test-npm.mjs --registry https://registry.npmjs.org --version 0.1.0-beta.3 --manager npm
+node scripts/test-npm.mjs --registry https://registry.npmjs.org --version 0.1.0-beta.3 --manager pnpm
 ```
 
 ### Brando handoff

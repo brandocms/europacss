@@ -1596,7 +1596,7 @@ fn native_sources_check_only_changes_in_later_native_releases() {
         legacy.iter().any(|code| code == "EU_MIGRATION_ORDER"),
         "{legacy:?}"
     );
-    for from in ["0.1.0-beta.1", "0.1.0-beta.2"] {
+    for from in ["0.1.0-beta.1", "0.1.0-beta.2", "0.1.0-beta.3"] {
         let (report, found) = codes(from);
         assert!(found.is_empty(), "{from}: {report:?}");
         assert!(

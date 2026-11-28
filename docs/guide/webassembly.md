@@ -8,7 +8,7 @@ The module is the same compiler as the native executable, and its output is byte
 npm install @brandocms/europacss-wasm@beta
 ```
 
-`@brandocms/europacss-wasm` ships with each native release, at the same version as `@brandocms/europacss-cli`, under the `beta` tag. The first release that includes it is the one after `0.1.0-beta.2`. Pin the same version as the site's CLI, so that the browser and the site build compile alike.
+`@brandocms/europacss-wasm` ships with each native release, at the same version as `@brandocms/europacss-cli`, under the `beta` tag. The first release that includes it is `0.1.0-beta.3`. Pin the same version as the site's CLI, so that the browser and the site build compile alike.
 
 ## Compile in the browser
 
