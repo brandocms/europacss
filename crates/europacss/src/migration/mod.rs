@@ -30,6 +30,7 @@ pub const NATIVE_RELEASES: &[(&str, &[&str])] = &[
     ("0.1.0-beta.0", &[]),
     ("0.1.0-beta.1", &["grid-column-count", "fractional-columns"]),
     ("0.1.0-beta.2", &[]),
+    ("0.1.0-beta.3", &[]),
 ];
 
 /// Every version `--from` accepts, legacy PostCSS releases first.

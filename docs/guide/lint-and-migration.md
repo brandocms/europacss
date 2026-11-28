@@ -149,6 +149,7 @@ europa migrate css/app.css --from 0.1.0-beta.0 --config europa.json5 --check
 |---|---|
 | `0.1.0-beta.1` | `@grid` uses `columns.count` instead of 12 tracks (`EU_MIGRATION_GRID`). Fractional column spans count only the gutters between columns (`EU_MIGRATION_FRACTION`); `--fix` keeps the old width, for example `0.5/11` → `0.5:-0.5/11`. |
 | `0.1.0-beta.2` | No output change. The removed `dpxScaleFrom` option is a compiler error with migration guidance. |
+| `0.1.0-beta.3` | No rendered change. `@space` inside `@responsive` no longer nests a second, identical media query. |
 
 A site without `@grid` or fractional sizes gets a clean report from `0.1.0-beta.0`.
 
