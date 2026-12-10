@@ -256,3 +256,29 @@ fn configuration_values_cannot_introduce_extra_declarations_or_rules() {
         config(),
     );
 }
+
+#[test]
+fn native_function_rules_keep_descriptors_and_reject_selector_nesting() {
+    // CSS custom functions: `result` and local custom properties are
+    // descriptors, and a function may sit in a layer or conditional group.
+    let source = "@function --neg(--v <length>) returns <length> {--half: calc(var(--v) / 2); result: calc(-1 * var(--v)); @media (width >= 600px) {result: calc(-1 * var(--half));}}\n\
+        @layer base {@function --gap() {result: theme(breakpoints.tablet);}}\n\
+        .a {margin-top: --neg(4px); padding: --gap();}";
+    let output = compile(&request(source, config())).unwrap();
+    assert!(output.warnings.is_empty(), "{:?}", output.warnings);
+    assert_eq!(
+        output.css,
+        "@function --neg(--v <length>) returns <length>{--half: calc(var(--v) / 2); result: calc(-1 * var(--v)); @media (width >= 600px) { result: calc(-1 * var(--half)); }}\
+         @layer base{@function --gap(){result: 740px;}}\
+         .a{margin-top:--neg(4px);padding:--gap()}"
+    );
+
+    for source in [
+        ".b {@function --nope() {result: 1px;}}",
+        ".b {@media (width >= 600px) {@function --nope() {result: 1px;}}}",
+    ] {
+        let error = compile(&request(source, config())).unwrap_err();
+        assert_eq!(error.code, "EU_NESTED_FUNCTION", "{source}");
+        assert_eq!(error.offset, source.find("@function").unwrap(), "{source}");
+    }
+}

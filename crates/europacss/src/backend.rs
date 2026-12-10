@@ -1,6 +1,6 @@
 use crate::{sources::Sources, Error, Output, Request};
 use lightningcss::{
-    error::ErrorLocation,
+    error::{ErrorLocation, ParserError},
     rules::CssRule,
     stylesheet::{MinifyOptions, ParserOptions, PrinterOptions, StyleSheet},
     targets::{Browsers, Targets},
@@ -16,6 +16,12 @@ pub(crate) fn resolve_browsers(queries: &[String]) -> Result<Option<Browsers>, E
         queries
     };
     Browsers::from_browserslist(queries).map_err(|e| Error::new("EU_TARGETS", e.to_string(), 0))
+}
+
+/// Lightning CSS has no `@function` rule yet: it keeps the block verbatim and
+/// warns. The frontend has already checked where the rule may appear.
+fn native_function_rule(kind: &ParserError) -> bool {
+    matches!(kind, ParserError::AtRuleInvalid(name) if name.eq_ignore_ascii_case("function"))
 }
 
 pub fn compile(request: &Request, frontend: Output, sources: &Sources) -> Result<Output, Error> {
@@ -136,15 +142,22 @@ pub fn compile(request: &Request, frontend: Output, sources: &Sources) -> Result
         None
     };
     let mut diagnostics = frontend.warnings;
-    diagnostics.extend(warnings.read().unwrap().iter().map(|e| {
-        diagnostic(
-            "EU_CSS_WARNING",
-            e.kind.to_string(),
-            e.loc.as_ref(),
-            &mut original_map,
-            sources,
-        )
-    }));
+    diagnostics.extend(
+        warnings
+            .read()
+            .unwrap()
+            .iter()
+            .filter(|e| !native_function_rule(&e.kind))
+            .map(|e| {
+                diagnostic(
+                    "EU_CSS_WARNING",
+                    e.kind.to_string(),
+                    e.loc.as_ref(),
+                    &mut original_map,
+                    sources,
+                )
+            }),
+    );
     Ok(Output {
         css: printed.code,
         map,
