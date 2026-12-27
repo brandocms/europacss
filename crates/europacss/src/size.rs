@@ -685,7 +685,13 @@ impl Sizes<'_, '_> {
         if correction != 0.0 && unit == "%" {
             if let Some(warnings) = &self.config.migration_warnings {
                 let original = format!("{numerator}/{denominator}");
-                let adjusted = added.unwrap_or(0.0) - correction;
+                let mut adjusted = added.unwrap_or(0.0) - correction;
+                // Only round away subtraction noise. An authored gutter may
+                // legitimately need more than five decimal places.
+                let rounded: f64 = format!("{adjusted:.5}").parse().unwrap();
+                if (rounded - adjusted).abs() <= f64::EPSILON * wanted.abs().max(1.0) {
+                    adjusted = rounded + 0.0; // Normalize negative zero.
+                }
                 let count = numerator.split(':').next().unwrap();
                 let replacement = format!("{count}:{adjusted}/{denominator}");
                 warnings

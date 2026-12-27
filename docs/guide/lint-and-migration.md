@@ -105,7 +105,13 @@ Named ranges now meet at `< next-breakpoint`: the old `width <= 739px` becomes `
 europa migrate css/app.css --from 1.0.0-beta.16 --config europa.json5 --fix
 ```
 
-`--check` flags uses of `@grid` where the resolved count changes from 12 and reports fractional column spans. For example, the new `0.5/11` is half a track. To preserve the old width, `--fix` rewrites the authored size to `0.5:-0.5/11` and marks the conversion in a CSS comment so subsequent runs keep the same width. Fractions supplied by a theme token or generated expression are reported at their use site for review.
+`--check` flags uses of `@grid` where the resolved count changes from 12 and reports fractional column spans. For example, the new `0.5/11` is half a track. To preserve the old width, `--fix` subtracts half a gutter and marks the conversion in a CSS comment.
+
+```css
+@column 0.5:-0.5/11 /* europa-fraction: 0.5:-0.5/11 */;
+```
+
+For a manual correction, repeat the exact adjusted fraction in the `/* europa-fraction: … */` marker on the same directive. This keeps subsequent runs from applying the correction twice. Fractions supplied by a theme token or generated expression are reported at their use site for review.
 
 `--fix` also writes supported suffix-selector rewrites and reruns analysis. A simple `.card { &__title { color: red; } }` can become `.card__title { color: red; }`. Complex/generated cases may require a manual edit. The command can still exit 1 after successful edits if other findings remain.
 

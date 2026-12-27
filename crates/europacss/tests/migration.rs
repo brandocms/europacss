@@ -1555,6 +1555,35 @@ fn color_directives_followed_by_their_property_report_the_legacy_append_order() 
 }
 
 #[test]
+fn fractional_fixes_trim_float_noise_without_losing_authored_precision() {
+    let mut cfg = config();
+    cfg["theme"]["columns"] = json!({"gutters": {"*": "20px"}});
+    let check =
+        |source: &str| migration::analyze(&request(source, cfg.clone()), "0.1.0-beta.0").unwrap();
+    for (rule, old, new) in [
+        ("@column", "3.8/12", "3.8:-0.2/12"),
+        ("@space margin-right", "1.4:1/6", "1.4:0.4/6"),
+        ("@column", "1.4:0.6/6", "1.4:0/6"),
+        ("@column", "1.0009765625/6", "1.0009765625:-0.9990234375/6"),
+    ] {
+        let source = format!(".x{{{rule} {old};}}");
+        let report = check(&source);
+        let finding = &report.findings[0];
+        assert!(
+            finding.diagnostic.message.contains(&format!("`{new}`")),
+            "{finding:?}"
+        );
+        let edits = &finding.fix.as_ref().unwrap().edits;
+        let fixed = migration::apply_edits(&source, "rule.css", edits).unwrap();
+        assert_eq!(
+            fixed,
+            format!(".x{{{rule} {new} /* europa-fraction: {new} */;}}")
+        );
+        assert!(check(&fixed).findings.is_empty(), "{fixed}");
+    }
+}
+
+#[test]
 fn native_sources_check_only_changes_in_later_native_releases() {
     // #133: a site on 0.1.0-beta.0 moves to the @grid and fraction changes of beta.1.
     let mut cfg = config();
