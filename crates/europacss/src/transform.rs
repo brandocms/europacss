@@ -474,6 +474,9 @@ impl Compiler<'_, '_> {
                     _ if ctx.style && (name.eq_ignore_ascii_case("keyframes") || name.eq_ignore_ascii_case("-webkit-keyframes")) => {
                         return Err(error(&node, "EU_NESTED_KEYFRAMES", "Move @keyframes outside the selector to the stylesheet root, retaining any enclosing layer or conditional group"));
                     }
+                    _ if ctx.style && name.eq_ignore_ascii_case("function") => {
+                        return Err(error(&node, "EU_NESTED_FUNCTION", "Move @function outside the selector to the stylesheet root, retaining any enclosing layer or conditional group"));
+                    }
                     "at-root" => {
                         return Err(error(
                             &node,
@@ -502,6 +505,7 @@ impl Compiler<'_, '_> {
                                             | "font-feature-values"
                                             | "position-try"
                                             | "view-transition"
+                                            | "function"
                                             | "color-profile"
                                     ),
                                 ..ctx.clone()
