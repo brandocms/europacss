@@ -1555,6 +1555,53 @@ fn color_directives_followed_by_their_property_report_the_legacy_append_order() 
 }
 
 #[test]
+fn fractional_fixes_round_away_float_noise_and_keep_authored_precision() {
+    // #146: the rewritten gutter and its marker must not carry subtraction
+    // noise such as `-0.20000000000000018` or `0.3999999999999999`.
+    let mut cfg = config();
+    cfg["theme"]["columns"] = json!({"count": 12, "gutters": {"*": "20px"}});
+    let check =
+        |source: &str| migration::analyze(&request(source, cfg.clone()), "0.1.0-beta.0").unwrap();
+    for (rule, old, new) in [
+        ("@column", "2.75/12", "2.75:-0.25/12"),
+        ("@space margin-right", "1.4:1/6", "1.4:0.4/6"),
+        ("@column", "3.8/12", "3.8:-0.2/12"),
+        ("@space padding-right", "0.2/4", "0.2:-0.8/4"),
+        ("@column", "2.8/9", "2.8:-0.2/9"),
+        ("@column", "1.4:0.6/6", "1.4:0/6"),
+        // Authored precision beyond five decimals is not rounded away.
+        ("@column", "1.0009765625/6", "1.0009765625:-0.9990234375/6"),
+    ] {
+        let source = format!(".x{{{rule} {old};}}");
+        let report = check(&source);
+        let finding = report
+            .findings
+            .iter()
+            .find(|finding| finding.diagnostic.code == "EU_MIGRATION_FRACTION")
+            .unwrap_or_else(|| panic!("{source}: {report:?}"));
+        assert!(
+            finding.diagnostic.message.contains(&format!("`{new}`")),
+            "{source}: {finding:?}"
+        );
+        let edits = &finding.fix.as_ref().unwrap().edits;
+        let fixed = migration::apply_edits(&source, "rule.css", edits).unwrap();
+        assert_eq!(
+            fixed,
+            format!(".x{{{rule} {new} /* europa-fraction: {new} */;}}")
+        );
+        // The written marker is accepted, so a second --fix has nothing to do.
+        let again = check(&fixed);
+        assert!(
+            !again
+                .findings
+                .iter()
+                .any(|finding| finding.diagnostic.code == "EU_MIGRATION_FRACTION"),
+            "{fixed}: {again:?}"
+        );
+    }
+}
+
+#[test]
 fn native_sources_check_only_changes_in_later_native_releases() {
     // #133: a site on 0.1.0-beta.0 moves to the @grid and fraction changes of beta.1.
     let mut cfg = config();

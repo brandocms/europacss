@@ -686,6 +686,19 @@ impl Sizes<'_, '_> {
             if let Some(warnings) = &self.config.migration_warnings {
                 let original = format!("{numerator}/{denominator}");
                 let adjusted = added.unwrap_or(0.0) - correction;
+                // `ceil(wanted) - wanted` can leave floating-point noise such as
+                // `0.3999999999999999`, which then ends up in the rewritten gutter
+                // and its marker. Use the five-decimal value when it agrees with
+                // `adjusted` up to rounding error; authored gutters with real
+                // precision beyond five decimals (for example `1.0009765625`) are
+                // kept as they are.
+                let rounded: f64 = format!("{adjusted:.5}").parse().unwrap();
+                let adjusted = if (rounded - adjusted).abs() <= f64::EPSILON * wanted.abs().max(1.0)
+                {
+                    rounded + 0.0 // Normalize negative zero.
+                } else {
+                    adjusted
+                };
                 let count = numerator.split(':').next().unwrap();
                 let replacement = format!("{count}:{adjusted}/{denominator}");
                 warnings
